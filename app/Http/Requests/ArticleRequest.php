@@ -22,7 +22,7 @@ class ArticleRequest extends FormRequest
             'category' => ['required', Rule::in(['organik', 'anorganik', 'b3', 'residu', '3r', 'cara_memilah', 'umum'])],
             'icon' => ['nullable', 'string', 'max:100'],
             'color' => ['nullable', 'string', 'max:20'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'content' => ['required', 'string'],
             'examples' => ['nullable', 'string'],

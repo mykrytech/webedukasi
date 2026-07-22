@@ -23,7 +23,7 @@
                     <th>Pertanyaan</th>
                     <th>Kategori</th>
                     <th>Tingkat Kesulitan</th>
-                    <th class="text-end">Aksi</th>
+                    <th class="text-end">Kelola</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,7 +36,7 @@
                                 {{ ucfirst($question->difficulty) }}
                             </span>
                         </td>
-                        <td data-label="Aksi" class="text-end">
+                        <td data-label="Kelola" class="text-end">
                             <a href="{{ route('admin.questions.edit', $question) }}" class="btn btn-sm btn-outline-primary" aria-label="Edit soal"><i class="fa-solid fa-pen"></i></a>
                             <form action="{{ route('admin.questions.destroy', $question) }}" method="POST" class="d-inline form-delete-confirm">
                                 @csrf @method('DELETE')

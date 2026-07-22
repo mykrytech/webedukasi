@@ -20,7 +20,7 @@
         <div class="carousel-inner">
             @foreach ($banners as $i => $banner)
                 <div class="carousel-item {{ $i === 0 ? 'active' : '' }}">
-                    <img src="{{ asset('storage/' . $banner->image) }}" class="d-block w-100 banner-slide-img" alt="{{ $banner->title }}">
+                    <img src="{{ asset('storage/' . $banner->image) }}" class="d-block w-100 banner-slide-img" alt="{{ $banner->title }}" {{ $i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"' }}>
                     @if ($banner->title || $banner->subtitle || ($banner->button_text && $banner->link))
                         <div class="carousel-caption banner-slide-caption">
                             @if ($banner->title)<h3>{{ $banner->title }}</h3>@endif
@@ -47,8 +47,8 @@
 </section>
 @endif
 
-{{-- HERO SECTION --}}
-<section class="hero-section" id="top">
+{{-- 1. HERO SECTION (fullscreen) --}}
+<section class="hero-section min-vh-100 d-flex align-items-center" id="top">
     <div class="hero-shapes">
         <span class="shape shape-1"></span>
         <span class="shape shape-2"></span>
@@ -67,59 +67,38 @@
                 </p>
                 <div class="hero-cta">
                     <a href="{{ route('quiz.index') }}" class="btn btn-eco-primary btn-lg">
-                        <i class="fa-solid fa-puzzle-piece"></i> Mulai Quiz
+                        <i class="fa-solid fa-puzzle-piece"></i> Mulai Belajar
                     </a>
                     <a href="{{ route('belajar.index') }}" class="btn btn-eco-outline btn-lg">
-                        <i class="fa-solid fa-book-open"></i> Mulai Belajar
+                        <i class="fa-solid fa-book-open"></i> Jelajahi Materi
                     </a>
                 </div>
             </div>
             <div class="col-lg-6 text-center" data-aos="fade-left">
                 <div class="hero-mascot floating">
-                    <img src="{{ asset('assets/images/mascot-eco.png') }}"
-                         alt="Maskot Si Eco"
-                         onerror="this.src='https://cdn-icons-png.flaticon.com/512/2903/2903673.png'">
+                    <img src="assets/img/mascot.webp"
+                         alt="Maskot Si Eco">
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-{{-- STATISTIK --}}
-<section class="stats-section">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-6 col-lg-3">
-                <x-stat-box icon="fa-newspaper" :value="$stats['total_articles']" label="Artikel Edukasi" />
-            </div>
-            <div class="col-6 col-lg-3">
-                <x-stat-box icon="fa-circle-play" :value="$stats['total_videos']" label="Video Edukasi" />
-            </div>
-            <div class="col-6 col-lg-3">
-                <x-stat-box icon="fa-users" :value="$stats['total_quiz_participants']" label="Peserta Belajar" />
-            </div>
-            <div class="col-6 col-lg-3">
-                <x-stat-box icon="fa-trophy" :value="$stats['total_quiz_taken']" label="Quiz Diselesaikan" />
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- TENTANG WEBSITE --}}
+{{-- 2. TENTANG PETUALANGAN SI ECO --}}
 <section class="about-section">
     <div class="container">
         <div class="row align-items-center g-5">
             <div class="col-lg-6" data-aos="fade-right">
-                <img src="assets/img/mascot-eco.png" class="mascot-eco" alt="Anak-anak belajar tentang sampah" loading="lazy">
+                <img src="assets/img/mascot-eco.webp" class="mascot-eco" alt="Anak-anak belajar tentang sampah" loading="lazy">
             </div>
             <div class="col-lg-6" data-aos="fade-left">
                 <span class="section-eyebrow">Tentang Website</span>
                 <h2>Yuk, Kenalan dengan <span class="text-eco-green">Petualangan Si Eco!</span></h2>
                 <p>
                     Petualangan Si Eco adalah media pembelajaran digital yang dirancang khusus untuk
-                    agar lebih mudah dan menyenangkan dalam mempelajari pengelolaan sampah. Dilengkapi 
-                    dengan artikel bergambar, video edukasi, quiz interaktif, dan game seru, website 
-                    ini merupakan bagian dari program kerja KKN untuk mewujudkan generasi muda yang 
+                    agar lebih mudah dan menyenangkan dalam mempelajari pengelolaan sampah. Dilengkapi
+                    dengan artikel bergambar, video edukasi, quiz interaktif, dan game seru, website
+                    ini merupakan bagian dari program kerja KKN untuk mewujudkan generasi muda yang
                     peduli terhadap lingkungan.
                 </p>
                 <ul class="about-list">
@@ -128,13 +107,49 @@
                     <li><i class="fa-solid fa-circle-check"></i> Game edukasi seru dan menantang</li>
                     <li><i class="fa-solid fa-circle-check"></i> Bisa diakses guru, orang tua & masyarakat</li>
                 </ul>
-                <!-- <a href="{{ route('about') }}" class="btn btn-eco-primary">Selengkapnya <i class="fa-solid fa-arrow-right"></i></a> -->
             </div>
         </div>
     </div>
 </section>
 
-{{-- JENIS SAMPAH PREVIEW --}}
+{{-- 3. FITUR UTAMA --}}
+<section class="features-section">
+    <div class="container">
+        <x-section-title subtitle="Kenapa Si Eco?" title="Fitur Utama untuk Belajar Lebih Seru" />
+        <div class="row g-4">
+            <div class="col-6 col-lg-3" data-aos="fade-up">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <h5>Materi Bergambar</h5>
+                    <p>Artikel & panduan memilah sampah yang mudah dipahami</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card">
+                    <div class="feature-icon" style="--icon-color:var(--eco-gradient-fresh)"><i class="fa-solid fa-circle-play"></i></div>
+                    <h5>Video Edukasi</h5>
+                    <p>Tonton video seru tentang pengelolaan sampah</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card">
+                    <div class="feature-icon" style="--icon-color:linear-gradient(135deg,#FACC15,#FB923C)"><i class="fa-solid fa-puzzle-piece"></i></div>
+                    <h5>Quiz Berhadiah</h5>
+                    <p>Uji pengetahuanmu dan dapatkan sertifikat digital</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card">
+                    <div class="feature-icon" style="--icon-color:linear-gradient(135deg,#38BDF8,#0284C7)"><i class="fa-solid fa-gamepad"></i></div>
+                    <h5>Game Interaktif</h5>
+                    <p>Belajar sambil bermain lewat game edukasi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- 4. MATERI EDUKASI: Jenis Sampah --}}
 <section class="waste-types-section">
     <div class="container">
         <x-section-title subtitle="Belajar Yuk!" title="4 Jenis Sampah yang Perlu Kamu Tahu" />
@@ -162,7 +177,7 @@
                 </a>
             </div>
             <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-                <a href="{{ route('belajar.index', ['category' => 'residu']) }}" class="waste-type-card" style="--card-color:#64748B">
+                <a href="{{ route('belajar.index', ['category' => 'residu']) }}" class="waste-type-card" style="--card-color:#A16207">
                     <i class="fa-solid fa-trash"></i>
                     <h5>Residu</h5>
                     <p>Popok, puntung rokok</p>
@@ -172,14 +187,14 @@
     </div>
 </section>
 
-{{-- ARTIKEL TERBARU --}}
+{{-- 4b. MATERI EDUKASI: Artikel Terbaru --}}
 @if($latestArticles->isNotEmpty())
 <section class="articles-section">
     <div class="container">
         <x-section-title subtitle="Baca Yuk!" title="Artikel Edukasi Terbaru" />
         <div class="row g-4">
             @foreach($latestArticles as $article)
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up">
                     <x-article-card :article="$article" />
                 </div>
             @endforeach
@@ -191,14 +206,14 @@
 </section>
 @endif
 
-{{-- VIDEO TERBARU --}}
+{{-- 5. VIDEO EDUKASI --}}
 @if($latestVideos->isNotEmpty())
 <section class="videos-section">
     <div class="container">
         <x-section-title subtitle="Tonton Yuk!" title="Video Edukasi Pilihan" />
         <div class="row g-4">
             @foreach($latestVideos as $video)
-                <div class="col-md-4">
+                <div class="col-md-4" data-aos="fade-up">
                     <x-video-card :video="$video" />
                 </div>
             @endforeach
@@ -210,24 +225,33 @@
 </section>
 @endif
 
-{{-- CTA GAME & QUIZ --}}
-<section class="cta-section">
+{{-- 6. QUIZ EDUKASI & 7. MINI GAME --}}
+<section class="teaser-section">
     <div class="container">
-        <div class="cta-box" data-aos="zoom-in">
-            <div class="row align-items-center g-4">
-                <div class="col-lg-8">
-                    <h2>Siap Jadi Eco Hero?</h2>
-                    <p>Uji pengetahuanmu lewat quiz seru dan mainkan game edukasi bersama Si Eco. Dapatkan sertifikat digitalmu!</p>
+        <div class="row g-4">
+            <div class="col-lg-6" data-aos="fade-up">
+                <div class="teaser-box teaser-quiz">
+                    <i class="fa-solid fa-puzzle-piece teaser-icon"></i>
+                    <h3>Quiz Edukasi</h3>
+                    <p>Uji seberapa jago kamu memilah sampah lewat quiz seru dan menangkan sertifikat digital!</p>
+                    <a href="{{ route('quiz.index') }}" class="btn btn-eco-yellow">Mulai Quiz <i class="fa-solid fa-arrow-right"></i></a>
+                    <i class="fa-solid fa-circle-question teaser-box-decor"></i>
                 </div>
-                <div class="col-lg-4 text-lg-end">
-                    <a href="{{ route('quiz.index') }}" class="btn btn-eco-yellow btn-lg">Main Sekarang <i class="fa-solid fa-play"></i></a>
+            </div>
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="teaser-box teaser-game">
+                    <i class="fa-solid fa-gamepad teaser-icon"></i>
+                    <h3>Mini Game</h3>
+                    <p>Main game tebak sampah, drag & drop, seru sambil belajar memilah sampah!</p>
+                    <a href="{{ route('game.index') }}" class="btn btn-eco-primary">Main Sekarang <i class="fa-solid fa-play"></i></a>
+                    <i class="fa-solid fa-dice teaser-box-decor"></i>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-{{-- GALERI PREVIEW --}}
+{{-- 8. GALERI --}}
 @if($galleries->isNotEmpty())
 <section class="gallery-preview-section">
     <div class="container">
@@ -247,6 +271,70 @@
     </div>
 </section>
 @endif
+
+{{-- 9. STATISTIK WEBSITE --}}
+<section class="stats-band">
+    <div class="container">
+        <div class="text-center mb-4" data-aos="fade-up">
+            <span class="section-eyebrow" style="color:#86efac">Angka Bicara</span>
+            <h2 style="color:#fff">Statistik Petualangan Si Eco</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-lg-3" data-aos="fade-up">
+                <x-stat-box icon="fa-newspaper" :value="$stats['total_articles']" label="Artikel Edukasi" />
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                <x-stat-box icon="fa-circle-play" :value="$stats['total_videos']" label="Video Edukasi" />
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                <x-stat-box icon="fa-users" :value="$stats['total_quiz_participants']" label="Peserta Belajar" />
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                <x-stat-box icon="fa-trophy" :value="$stats['total_quiz_taken']" label="Quiz Diselesaikan" />
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- 10. FAQ --}}
+<section class="faq-section">
+    <div class="container">
+        <x-section-title subtitle="Masih Bingung?" title="Pertanyaan yang Sering Ditanyakan" />
+        <div class="accordion accordion-eco" id="faqAccordion" data-aos="fade-up">
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        Apakah Petualangan Si Eco gratis digunakan?
+                    </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">Ya, seluruh materi, video, quiz, dan game di Petualangan Si Eco dapat diakses gratis oleh guru, orang tua, maupun masyarakat umum.</div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                        Bagaimana cara mendapatkan sertifikat quiz?
+                    </button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">Selesaikan salah satu kategori quiz sampai akhir, lalu sertifikat digital akan otomatis tersedia untuk diunduh pada halaman hasil quiz.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                        Apakah bisa dimainkan lewat HP?
+                    </button>
+                </h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">Bisa. Seluruh halaman, termasuk quiz dan game, sudah dioptimalkan untuk tampil rapi di HP, tablet, maupun laptop.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
 @endsection
 

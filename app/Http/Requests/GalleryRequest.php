@@ -18,7 +18,7 @@ class GalleryRequest extends FormRequest
 
         return [
             'title' => ['required', 'string', 'max:255'],
-            'image' => [$isUpdate ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => [$isUpdate ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'category' => ['required', Rule::in(['sosialisasi', 'gotong_royong', 'edukasi_sekolah', 'bank_sampah', 'lainnya'])],
             'description' => ['nullable', 'string'],
             'event_date' => ['nullable', 'date'],

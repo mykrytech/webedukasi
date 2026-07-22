@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\BannerController as AdminBannerController;
 use App\Http\Controllers\Admin\ContactController as AdminContactController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EditLockController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\GameController as AdminGameController;
 use App\Http\Controllers\Admin\QuestionController;
@@ -107,4 +108,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
     Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
     Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
+
+    // Dipanggil oleh public/assets/js/edit-lock.js dari halaman edit modul manapun,
+    // lihat app/Http/Controllers/Concerns/HandlesConcurrentEditing.php.
+    Route::post('locks/heartbeat', [EditLockController::class, 'heartbeat'])->name('locks.heartbeat');
+    Route::post('locks/release', [EditLockController::class, 'release'])->name('locks.release');
 });

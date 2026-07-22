@@ -17,7 +17,7 @@ class QuestionRequest extends FormRequest
         return [
             'quiz_category_id' => ['required', 'exists:quiz_categories,id'],
             'question' => ['required', 'string'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'difficulty' => ['required', Rule::in(['mudah', 'sedang', 'sulit'])],
             'explanation' => ['nullable', 'string'],
             'order' => ['nullable', 'integer', 'min:0'],

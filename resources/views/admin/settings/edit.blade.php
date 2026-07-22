@@ -8,11 +8,18 @@
 @endsection
 
 @section('content')
-<div class="admin-card">
+<div class="admin-card"
+     data-lock-type="setting"
+     data-lock-id="1"
+     data-lock-heartbeat="{{ route('admin.locks.heartbeat') }}"
+     data-lock-release="{{ route('admin.locks.release') }}">
     <h5 class="fw-700 mb-4">Pengaturan Website</h5>
+    @include('admin.partials.edit-lock-banner')
 
     <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
+        {{-- Dipakai SettingController::currentSettingsVersion() untuk deteksi konflik --}}
+        <input type="hidden" name="_lock_version" value="{{ $lockVersion }}">
 
         {{--
             PENTING: setiap tombol tab WAJIB type="button".

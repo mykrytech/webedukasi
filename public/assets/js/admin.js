@@ -26,6 +26,19 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // ===== Ciutkan/perluas sidebar (desktop) =====
+    const wrapper = document.getElementById('adminWrapper');
+    const btnCollapse = document.getElementById('sidebarCollapseToggle');
+    if (wrapper && btnCollapse) {
+        if (localStorage.getItem('eco-admin-sidebar-collapsed') === '1') {
+            wrapper.classList.add('sidebar-collapsed');
+        }
+        btnCollapse.addEventListener('click', function () {
+            wrapper.classList.toggle('sidebar-collapsed');
+            localStorage.setItem('eco-admin-sidebar-collapsed', wrapper.classList.contains('sidebar-collapsed') ? '1' : '0');
+        });
+    }
+
     // ===== Konfirmasi hapus (form dengan class .form-delete-confirm) =====
     document.querySelectorAll('.form-delete-confirm').forEach(form => {
         form.addEventListener('submit', function (e) {
@@ -48,6 +61,38 @@ document.addEventListener('DOMContentLoaded', function () {
                 cancelButtonColor: '#64748B',
             }).then((result) => {
                 if (result.isConfirmed) form.submit();
+            });
+        });
+    });
+
+    // ===== Cegah submit ganda (tombol Simpan di-klik berkali-kali / spam) =====
+    // Tanpa ini, klik cepat berulang pada tombol submit (mis. "Simpan Artikel")
+    // bisa mengirim beberapa request sebelum halaman sempat pindah, sehingga
+    // data yang sama tersimpan berkali-kali (duplikat).
+    document.querySelectorAll('form').forEach(form => {
+        // Form hapus sudah punya alur konfirmasi sendiri, biarkan apa adanya.
+        if (form.classList.contains('form-delete-confirm')) return;
+
+        form.addEventListener('submit', function (e) {
+            if (form.dataset.submitting === '1') {
+                e.preventDefault();
+                return;
+            }
+
+            // Biarkan validasi bawaan browser (required, dll) tetap jalan;
+            // kalau form belum valid, jangan kunci tombolnya.
+            if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+                return;
+            }
+
+            form.dataset.submitting = '1';
+
+            form.querySelectorAll('button[type="submit"], button:not([type])').forEach(btn => {
+                btn.disabled = true;
+                if (!btn.dataset.originalHtml) {
+                    btn.dataset.originalHtml = btn.innerHTML;
+                }
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
             });
         });
     });
@@ -100,5 +145,15 @@ document.addEventListener('DOMContentLoaded', function () {
             this.dataset.fallbackApplied = '1';
             this.classList.add('img-broken-fallback');
         }, { once: true });
+    });
+
+    // ===== Skeleton loading: hilangkan efek shimmer begitu gambar lazy-load selesai dimuat =====
+    document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+        if (img.complete && img.naturalWidth > 0) {
+            img.classList.add('is-loaded');
+            return;
+        }
+        img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+        img.addEventListener('error', () => img.classList.add('is-loaded'), { once: true });
     });
 });

@@ -13,7 +13,7 @@
     <div class="login-wrapper">
         <div class="login-card" data-aos="zoom-in">
             <div class="login-brand">
-                <img src="{{ asset('assets/images/mascot-eco.png') }}" alt="Si Eco" onerror="this.style.display='none'">
+                <img src="') }}" alt="Si Eco" onerror="this.style.display='none'">
                 <h4>Petualangan Si Eco</h4>
                 <p>Masuk ke Panel Admin</p>
             </div>
@@ -28,7 +28,7 @@
                 @csrf
                 <div class="mb-3">
                     <label class="form-label">Email</label>
-                    <input type="email" name="email" class="form-control" value="{{ old('email') }}" required autofocus placeholder="[email protected]">
+                    <input type="email" name="email" class="form-control" value="{{ old('email') }}" required autofocus placeholder="admin@sieco.id">
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Password</label>

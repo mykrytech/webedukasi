@@ -8,41 +8,77 @@
 
 @section('content')
 <div class="mb-4">
-    <h5 class="fw-700 mb-3">Statistik Konten & Aktivitas</h5>
+    <h5 class="fw-700 mb-3">Statistik Modul (8 Modul)</h5>
     <div class="row g-3">
         <div class="col-6 col-lg-3">
-            <div class="admin-stat-card bg-green">
+            <div class="admin-stat-card bg-green" data-aos="fade-up">
+                <i class="fa-solid fa-users"></i>
+                <div>
+                    <h3>{{ $stats['users'] }}</h3>
+                    <p>Total User</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="admin-stat-card bg-blue" data-aos="fade-up" data-aos-delay="50">
                 <i class="fa-solid fa-newspaper"></i>
                 <div>
                     <h3>{{ $stats['articles'] }}</h3>
-                    <p>Artikel</p>
+                    <p>Total Artikel</p>
                 </div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="admin-stat-card bg-blue">
+            <div class="admin-stat-card bg-yellow" data-aos="fade-up" data-aos-delay="100">
                 <i class="fa-brands fa-youtube"></i>
                 <div>
                     <h3>{{ $stats['videos'] }}</h3>
-                    <p>Video</p>
+                    <p>Total Video</p>
                 </div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="admin-stat-card bg-yellow">
+            <div class="admin-stat-card bg-green" data-aos="fade-up" data-aos-delay="150">
                 <i class="fa-solid fa-circle-question"></i>
                 <div>
                     <h3>{{ $stats['quiz_categories'] }}</h3>
-                    <p>Kategori Quiz</p>
+                    <p>Total Quiz</p>
                 </div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="admin-stat-card bg-green">
+            <div class="admin-stat-card bg-blue" data-aos="fade-up">
                 <i class="fa-solid fa-gamepad"></i>
                 <div>
                     <h3>{{ $stats['games'] }}</h3>
-                    <p>Game</p>
+                    <p>Total Game</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="admin-stat-card bg-yellow" data-aos="fade-up" data-aos-delay="50">
+                <i class="fa-solid fa-images"></i>
+                <div>
+                    <h3>{{ $stats['galleries'] }}</h3>
+                    <p>Total Gallery</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="admin-stat-card bg-green" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-panorama"></i>
+                <div>
+                    <h3>{{ $stats['banners'] }}</h3>
+                    <p>Total Banner</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="admin-stat-card bg-red" data-aos="fade-up" data-aos-delay="150">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <h3>{{ $stats['unread_contacts'] }}</h3>
+                    <p>Pesan Baru</p>
                 </div>
             </div>
         </div>
@@ -53,7 +89,7 @@
     <h5 class="fw-700 mb-3">Aktivitas Pengguna</h5>
     <div class="row g-3">
         <div class="col-6 col-lg-3">
-            <div class="admin-stat-card bg-blue">
+            <div class="admin-stat-card bg-blue" data-aos="fade-up">
                 <i class="fa-solid fa-medal"></i>
                 <div>
                     <h3>{{ $stats['quiz_results'] }}</h3>
@@ -62,28 +98,10 @@
             </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="admin-stat-card bg-red">
-                <i class="fa-solid fa-envelope"></i>
+            <div class="admin-stat-card bg-green" data-aos="fade-up" data-aos-delay="50">
+                <i class="fa-solid fa-user-graduate"></i>
                 <div>
-                    <h3>{{ $stats['unread_contacts'] }}</h3>
-                    <p>Pesan Baru</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-6 col-lg-3">
-            <div class="admin-stat-card bg-yellow">
-                <i class="fa-solid fa-images"></i>
-                <div>
-                    <h3>{{ $stats['galleries'] }}</h3>
-                    <p>Foto Galeri</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-6 col-lg-3">
-            <div class="admin-stat-card bg-green">
-                <i class="fa-solid fa-users"></i>
-                <div>
-                    <h3>{{ $stats['total_users'] ?? 0 }}</h3>
+                    <h3>{{ $stats['total_participants'] }}</h3>
                     <p>Total Peserta</p>
                 </div>
             </div>
@@ -122,6 +140,37 @@
     </div>
 </div>
 
+<div class="row g-3 mb-4">
+    <div class="col-lg-6">
+        <div class="admin-card">
+            <h5 class="fw-700 mb-3">Artikel Dibaca (Top 5)</h5>
+            @if ($topArticles->isEmpty())
+                <div class="empty-state">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <h5>Belum ada data</h5>
+                    <p class="mb-0">Grafik akan tampil setelah artikel mulai dibaca pengunjung.</p>
+                </div>
+            @else
+                <canvas id="articleViewsChart" height="200"></canvas>
+            @endif
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="admin-card">
+            <h5 class="fw-700 mb-3">Video Ditonton (Top 5)</h5>
+            @if ($topVideos->isEmpty())
+                <div class="empty-state">
+                    <i class="fa-brands fa-youtube"></i>
+                    <h5>Belum ada data</h5>
+                    <p class="mb-0">Grafik akan tampil setelah video mulai ditonton pengunjung.</p>
+                </div>
+            @else
+                <canvas id="videoViewsChart" height="200"></canvas>
+            @endif
+        </div>
+    </div>
+</div>
+
 <div class="row g-3">
     <div class="col-lg-6">
         <div class="admin-card">
@@ -154,7 +203,7 @@
                         <tr>
                             <td data-label="Nama">{{ $contact->name }}</td>
                             <td data-label="Subjek">{{ Str::limit($contact->subject, 25) }}</td>
-                            <td data-label="Aksi" class="text-end">
+                            <td data-label="Kelola" class="text-end">
                                 <a href="{{ route('admin.contacts.show', $contact) }}" class="btn btn-sm btn-outline-primary">Lihat</a>
                             </td>
                         </tr>
@@ -202,6 +251,40 @@
                 }]
             },
             options: { responsive: true }
+        });
+    }
+
+    const articleViewsCtx = document.getElementById('articleViewsChart');
+    if (articleViewsCtx) {
+        new Chart(articleViewsCtx, {
+            type: 'bar',
+            data: {
+                labels: @json($topArticles->pluck('title')->map(fn ($t) => \Illuminate\Support\Str::limit($t, 20))),
+                datasets: [{
+                    label: 'Dilihat',
+                    data: @json($topArticles->pluck('views')),
+                    backgroundColor: '#38BDF8',
+                    borderRadius: 8,
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } }, indexAxis: 'y' }
+        });
+    }
+
+    const videoViewsCtx = document.getElementById('videoViewsChart');
+    if (videoViewsCtx) {
+        new Chart(videoViewsCtx, {
+            type: 'bar',
+            data: {
+                labels: @json($topVideos->pluck('title')->map(fn ($t) => \Illuminate\Support\Str::limit($t, 20))),
+                datasets: [{
+                    label: 'Ditonton',
+                    data: @json($topVideos->pluck('views')),
+                    backgroundColor: '#FACC15',
+                    borderRadius: 8,
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } }, indexAxis: 'y' }
         });
     }
 </script>

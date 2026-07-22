@@ -29,6 +29,12 @@ class QuizController extends Controller
 
     public function result(QuizResult $quizResult)
     {
+        abort_unless(
+            in_array($quizResult->id, session('quiz_result_ids', [])),
+            403,
+            'Hasil quiz ini hanya bisa dilihat oleh peserta yang mengerjakannya.'
+        );
+
         return view('pages.quiz.result', compact('quizResult'));
     }
 }

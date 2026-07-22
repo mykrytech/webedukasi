@@ -2,7 +2,6 @@
     <div class="container">
         <a class="navbar-brand" href="{{ route('home') }}">
             @php $siteLogo = \App\Models\Setting::get('site_logo'); @endphp
-            <img src="{{ $siteLogo ? asset('storage/' . $siteLogo) : asset('assets/images/mascot-eco.png') }}" alt="{{ \App\Models\Setting::get('site_name', 'Si Eco') }}" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f331.svg'">
             <span>{{ \App\Models\Setting::get('site_name', 'Petualangan Si Eco') }}</span>
         </a>
 
@@ -11,6 +10,9 @@
         </button>
 
         <div class="collapse navbar-collapse" id="navMenu">
+            <button type="button" class="nav-close-btn d-lg-none" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Tutup menu navigasi">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
             <ul class="navbar-nav ms-auto align-items-lg-center">
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}" {{ request()->routeIs('home') ? 'aria-current=page' : '' }}>
@@ -56,3 +58,4 @@
         </div>
     </div>
 </nav>
+<div class="nav-backdrop d-lg-none" id="navBackdrop"></div>

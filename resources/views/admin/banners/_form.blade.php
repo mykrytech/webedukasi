@@ -1,5 +1,9 @@
 @csrf
-@if (isset($banner)) @method('PUT') @endif
+@if (isset($banner))
+    @method('PUT')
+    {{-- Dipakai HandlesConcurrentEditing::assertVersionFresh() untuk deteksi konflik --}}
+    <input type="hidden" name="_lock_version" value="{{ $banner->updated_at?->timestamp }}">
+@endif
 
 <div class="row g-3">
     <div class="col-md-6">

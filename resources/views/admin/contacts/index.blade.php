@@ -13,7 +13,7 @@
 
     <div class="table-responsive table-responsive-eco">
         <table class="table table-admin align-middle">
-            <thead><tr><th></th><th>Nama</th><th>Email</th><th>Subjek</th><th>Tanggal</th><th class="text-end">Aksi</th></tr></thead>
+            <thead><tr><th></th><th>Nama</th><th>Email</th><th>Subjek</th><th>Tanggal</th><th class="text-end">kelola</th></tr></thead>
             <tbody>
                 @forelse ($contacts as $contact)
                     <tr class="{{ !$contact->is_read ? 'fw-700' : '' }}">
@@ -26,7 +26,7 @@
                         <td data-label="Email">{{ $contact->email }}</td>
                         <td data-label="Subjek">{{ Str::limit($contact->subject, 30) }}</td>
                         <td data-label="Tanggal">{{ $contact->created_at->translatedFormat('d M Y, H:i') }}</td>
-                        <td data-label="Aksi" class="text-end">
+                        <td data-label="Kelola" class="text-end">
                             <a href="{{ route('admin.contacts.show', $contact) }}" class="btn btn-sm btn-outline-primary" aria-label="Lihat pesan dari {{ $contact->name }}"><i class="fa-solid fa-eye"></i></a>
                             <form action="{{ route('admin.contacts.destroy', $contact) }}" method="POST" class="d-inline form-delete-confirm">
                                 @csrf @method('DELETE')

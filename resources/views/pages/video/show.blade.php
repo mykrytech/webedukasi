@@ -38,7 +38,7 @@
                     <h5>Video Lainnya</h5>
                     @forelse($relatedVideos as $related)
                         <a href="{{ route('video.show', $related) }}" class="sidebar-article-item">
-                            <img src="{{ $related->thumbnail_url }}" alt="{{ $related->title }}">
+                            <img src="{{ $related->thumbnail_url }}" alt="{{ $related->title }}" loading="lazy">
                             <span>{{ Str::limit($related->title, 50) }}</span>
                         </a>
                     @empty

@@ -31,6 +31,12 @@ class QuizPlay extends Component
 
     public int $startTimestamp = 0;
 
+    /** Sisa waktu (detik) untuk kategori quiz yang punya batas waktu. 0 = tanpa batas waktu. */
+    public int $remainingSeconds = 0;
+
+    /** True kalau quiz otomatis selesai karena waktu habis (bukan diklik manual). */
+    public bool $timeExpired = false;
+
     public ?int $resultId = null;
     public ?float $finalScore = null;
     public ?string $finalBadge = null;
@@ -77,7 +83,29 @@ class QuizPlay extends Component
         $this->currentIndex = 0;
         $this->selectedAnswers = [];
         $this->startTimestamp = now()->timestamp;
+        $this->remainingSeconds = (int) ($this->quizCategory->time_limit ?? 0);
+        $this->timeExpired = false;
         $this->step = 'playing';
+    }
+
+    /**
+     * Dipanggil tiap detik lewat wire:poll selama step 'playing' dan kategori
+     * quiz punya batas waktu. Ketika waktu habis, quiz otomatis di-submit
+     * memakai jawaban yang sudah dipilih sejauh ini (soal yang belum dijawab
+     * otomatis dihitung salah, sama seperti submit manual).
+     */
+    public function tick(): void
+    {
+        if ($this->step !== 'playing' || $this->remainingSeconds <= 0) {
+            return;
+        }
+
+        $this->remainingSeconds--;
+
+        if ($this->remainingSeconds <= 0) {
+            $this->timeExpired = true;
+            $this->finishQuiz();
+        }
     }
 
     /**
@@ -117,6 +145,10 @@ class QuizPlay extends Component
      */
     public function finishQuiz(): void
     {
+        if ($this->step !== 'playing') {
+            return;
+        }
+
         $correct = 0;
         $wrong = 0;
         $detail = [];
@@ -157,6 +189,11 @@ class QuizPlay extends Component
             'answers_detail' => $detail,
         ]);
         $quizResult->update(['badge' => $quizResult->calculateBadge()]);
+
+        // Simpan kepemilikan hasil quiz ini ke session peserta yang mengerjakan,
+        // supaya halaman hasil & sertifikat hanya bisa dibuka oleh peserta yang
+        // baru saja mengerjakannya (bukan siapa saja yang menebak ID).
+        session()->push('quiz_result_ids', $quizResult->id);
 
         $this->resultId = $quizResult->id;
         $this->finalScore = $score;

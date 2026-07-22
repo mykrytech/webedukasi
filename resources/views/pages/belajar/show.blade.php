@@ -62,7 +62,7 @@
                     <h5>Materi Lainnya</h5>
                     @forelse($relatedArticles as $related)
                         <a href="{{ route('belajar.show', $related) }}" class="sidebar-article-item">
-                            <img src="{{ $related->image ? asset('storage/'.$related->image) : 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=200' }}" alt="{{ $related->title }}">
+                            <img src="{{ $related->image ? asset('storage/'.$related->image) : 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=200' }}" alt="{{ $related->title }}" loading="lazy">
                             <span>{{ Str::limit($related->title, 50) }}</span>
                         </a>
                     @empty

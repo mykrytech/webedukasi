@@ -28,7 +28,7 @@
                     <th>Kategori</th>
                     <th>Dilihat</th>
                     <th>Status</th>
-                    <th class="text-end">Aksi</th>
+                    <th class="text-end">Kelola</th>
                 </tr>
             </thead>
             <tbody>
@@ -51,7 +51,7 @@
                                 <span class="badge bg-secondary">Draft</span>
                             @endif
                         </td>
-                        <td data-label="Aksi" class="text-end">
+                        <td data-label="Kelola" class="text-end">
                             <a href="{{ route('admin.articles.edit', $article) }}" class="btn btn-sm btn-outline-primary" aria-label="Edit {{ $article->title }}">
                                 <i class="fa-solid fa-pen"></i>
                             </a>

@@ -18,7 +18,7 @@
 
     <div class="table-responsive table-responsive-eco">
         <table class="table table-admin align-middle">
-            <thead><tr><th>Gambar</th><th>Judul</th><th>Posisi</th><th>Urutan</th><th>Status</th><th class="text-end">Aksi</th></tr></thead>
+            <thead><tr><th>Gambar</th><th>Judul</th><th>Posisi</th><th>Urutan</th><th>Status</th><th class="text-end">Kelola</th></tr></thead>
             <tbody>
                 @forelse ($banners as $banner)
                     <tr>
@@ -33,7 +33,7 @@
                                 <span class="badge bg-secondary">Nonaktif</span>
                             @endif
                         </td>
-                        <td data-label="Aksi" class="text-end">
+                        <td data-label="Kelola" class="text-end">
                             <a href="{{ route('admin.banners.edit', $banner) }}" class="btn btn-sm btn-outline-primary" aria-label="Edit {{ $banner->title }}"><i class="fa-solid fa-pen"></i></a>
                             <form action="{{ route('admin.banners.destroy', $banner) }}" method="POST" class="d-inline form-delete-confirm">
                                 @csrf @method('DELETE')

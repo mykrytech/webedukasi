@@ -24,7 +24,7 @@
         {{-- Form nama peserta sebelum main --}}
         <div id="ddStartCard" class="quiz-start-card">
             <div class="quiz-start-mascot">
-                <img src="{{ asset('assets/images/mascot-eco.png') }}" alt="Si Eco" onerror="this.style.display='none'">
+                <img src="{{ asset('assets/images/mascot-eco.webp') }}" alt="Si Eco" onerror="this.style.display='none'">
             </div>
             <h3>Siap Bermain?</h3>
             <p>Seret gambar sampah ke tempat sampah yang benar sebelum waktu habis!</p>
@@ -64,7 +64,7 @@
                         <i class="fa-solid fa-trash-can"></i>
                         <span>B3</span>
                     </div>
-                    <div class="drop-zone" data-category="residu" style="--zone-color:#64748B">
+                    <div class="drop-zone" data-category="residu" style="--zone-color:#A16207">
                         <i class="fa-solid fa-trash-can"></i>
                         <span>Residu</span>
                     </div>

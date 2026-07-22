@@ -20,7 +20,7 @@ class VideoRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', Rule::unique('videos', 'slug')->ignore($videoId)],
             'youtube_url' => ['required', 'string', 'url'],
-            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'category' => ['required', Rule::in(['organik', 'anorganik', 'b3', 'residu', '3r', 'cara_memilah', 'umum'])],
             'description' => ['nullable', 'string'],
             'duration' => ['nullable', 'integer', 'min:0'],

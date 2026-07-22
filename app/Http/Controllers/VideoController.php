@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Article;
 use App\Models\Video;
 use Illuminate\Http\Request;
 
@@ -20,7 +19,7 @@ class VideoController extends Controller
             ->paginate(9)
             ->withQueryString();
 
-        $categories = Article::categoryLabels();
+        $categories = Video::categoryLabels();
 
         return view('pages.video.index', compact('videos', 'categories', 'category', 'search'));
     }

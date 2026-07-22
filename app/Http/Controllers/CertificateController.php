@@ -14,6 +14,12 @@ class CertificateController extends Controller
      */
     public function download(QuizResult $quizResult)
     {
+        abort_unless(
+            in_array($quizResult->id, session('quiz_result_ids', [])),
+            403,
+            'Sertifikat ini hanya bisa diunduh oleh peserta yang mengerjakan quiz-nya.'
+        );
+
         abort_if($quizResult->score < 60, 403, 'Nilai minimal 60 diperlukan untuk mendapatkan sertifikat.');
 
         $certificate = $quizResult->certificate ?? Certificate::create([

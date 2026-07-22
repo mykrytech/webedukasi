@@ -5,7 +5,7 @@
         'organik' => '#22C55E',
         'anorganik' => '#38BDF8',
         'b3' => '#EF4444',
-        'residu' => '#64748B',
+        'residu' => '#A16207',
         '3r' => '#FACC15',
         'cara_memilah' => '#38BDF8',
         'umum' => '#22C55E',

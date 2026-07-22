@@ -35,7 +35,7 @@ class GameRequest extends FormRequest
             'slug' => ['nullable', 'string', 'max:255', Rule::unique('games', 'slug')->ignore($gameId)],
             'type' => ['required', Rule::in(['drag_drop', 'puzzle', 'tebak_tempat_sampah'])],
             'description' => ['nullable', 'string'],
-            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'config' => ['nullable', 'string'],
             'is_active' => ['nullable', 'boolean'],
         ];

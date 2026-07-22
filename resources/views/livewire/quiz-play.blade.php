@@ -6,10 +6,16 @@
         @if ($step === 'start')
         <div class="quiz-start-card" data-aos="zoom-in" wire:key="quiz-start">
             <div class="quiz-start-mascot">
-                <img src="{{ asset('assets/images/mascot-eco.png') }}" alt="Si Eco" onerror="this.style.display='none'">
+                <img src="{{ asset('assets/images/mascot-eco.webp') }}" alt="Si Eco" onerror="this.style.display='none'">
             </div>
             <h3>{{ $quizCategory->name }}</h3>
             <p>{{ $quizCategory->description }}</p>
+            @if ($quizCategory->time_limit)
+                <p class="quiz-time-limit-info">
+                    <i class="fa-solid fa-clock"></i>
+                    Waktu pengerjaan: {{ intdiv($quizCategory->time_limit, 60) }} menit
+                </p>
+            @endif
 
             <form wire:submit="startQuiz">
                 <div class="mb-3">
@@ -31,11 +37,17 @@
 
         {{-- ===================== TAHAP 2: MENGERJAKAN SOAL ===================== --}}
         @if ($step === 'playing' && $this->currentQuestion)
-        <div class="quiz-play-card" wire:key="quiz-playing">
+        <div class="quiz-play-card" wire:key="quiz-playing" @if ($quizCategory->time_limit) wire:poll.1s="tick" @endif>
             <div class="quiz-top-bar">
                 <div class="quiz-progress-wrap">
                     <div class="quiz-progress-info">
                         <span>Soal {{ $currentIndex + 1 }} dari {{ count($questions) }}</span>
+                        @if ($quizCategory->time_limit)
+                            <span id="quizTimer" class="{{ $remainingSeconds <= 30 ? 'quiz-timer-danger' : '' }}" aria-live="polite">
+                                <i class="fa-solid fa-clock"></i>
+                                {{ sprintf('%02d:%02d', intdiv($remainingSeconds, 60), $remainingSeconds % 60) }}
+                            </span>
+                        @endif
                         <span class="badge-difficulty badge-{{ $this->currentQuestion['difficulty'] }}">{{ ucfirst($this->currentQuestion['difficulty']) }}</span>
                     </div>
                     <div class="progress quiz-progress-bar">
@@ -87,7 +99,24 @@
                         Selanjutnya <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 @else
-                    <button wire:click="finishQuiz" class="btn btn-eco-yellow" type="button" wire:loading.attr="disabled" wire:target="finishQuiz">
+                    <button
+                        type="button"
+                        class="btn btn-eco-yellow"
+                        wire:loading.attr="disabled"
+                        wire:target="finishQuiz"
+                        x-data
+                        x-on:click="
+                            const total = {{ count($questions) }};
+                            const answered = Object.keys($wire.selectedAnswers ?? {}).length;
+                            if (answered < total) {
+                                if (confirm('Masih ada ' + (total - answered) + ' soal yang belum dijawab. Yakin ingin menyelesaikan quiz sekarang?')) {
+                                    $wire.finishQuiz();
+                                }
+                            } else {
+                                $wire.finishQuiz();
+                            }
+                        "
+                    >
                         <i class="fa-solid fa-flag-checkered"></i> Selesai
                     </button>
                 @endif
@@ -113,7 +142,13 @@
         {{-- ===================== TAHAP 3: HASIL ===================== --}}
         @if ($step === 'finished')
         <div class="quiz-start-card" data-aos="zoom-in" wire:key="quiz-finished">
-            <h3>Quiz Selesai, {{ $participantName }}! 🎉</h3>
+            <h3>Quiz Selesai, {{ $participantName }}!</h3>
+
+            @if ($timeExpired)
+                <p class="quiz-time-expired-notice">
+                    <i class="fa-solid fa-clock"></i> Waktu habis — quiz otomatis diselesaikan dengan jawaban yang sempat kamu pilih.
+                </p>
+            @endif
 
             <div class="result-score-circle">
                 <span class="score-number">{{ rtrim(rtrim(number_format($finalScore, 1), '0'), '.') }}</span>

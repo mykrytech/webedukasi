@@ -7,10 +7,10 @@
     <div class="container">
         <div class="result-card" data-aos="zoom-in">
             <div class="result-mascot">
-                <img src="{{ asset('assets/images/mascot-eco.png') }}" alt="Si Eco" onerror="this.style.display='none'">
+                <img src="{{ asset('assets/images/mascot-eco.webp') }}" alt="Si Eco" onerror="this.style.display='none'">
             </div>
 
-            <h2>Kerja Bagus, {{ $quizResult->participant_name }}! 🎉</h2>
+            <h2>Kerja Bagus, {{ $quizResult->participant_name }}!</h2>
             <p class="text-muted">Kategori: {{ $quizResult->quizCategory->name }}</p>
 
             <div class="result-score-circle">
@@ -59,7 +59,7 @@
         <div class="review-section" data-aos="fade-up">
             <h3><i class="fa-solid fa-magnifying-glass"></i> Review Jawaban & Pembahasan</h3>
 
-            @foreach($quizResult->answers_detail as $index => $detail)
+            @forelse($quizResult->answers_detail ?? [] as $index => $detail)
                 <div class="review-item {{ $detail['is_correct'] ? 'review-correct' : 'review-wrong' }}">
                     <div class="review-number">{{ $index + 1 }}</div>
                     <div class="review-content">
@@ -78,18 +78,22 @@
                         @endif
                     </div>
                 </div>
-            @endforeach
+            @empty
+                <p class="text-muted">Detail jawaban untuk hasil ini tidak tersedia.</p>
+            @endforelse
         </div>
     </div>
 </section>
 @endsection
 
 @push('scripts')
+{{-- canvas-confetti dimuat khusus di halaman ini saja (bukan global) --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         @if($quizResult->score >= 75)
             if (window.confetti) {
-                window.confetti();
+                window.confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 } });
             }
         @endif
     });

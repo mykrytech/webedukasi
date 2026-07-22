@@ -19,7 +19,7 @@
     <div class="table-responsive table-responsive-eco">
         <table class="table table-admin align-middle">
             <thead>
-                <tr><th>Thumbnail</th><th>Nama</th><th>Tipe</th><th>Total Main</th><th>Status</th><th class="text-end">Aksi</th></tr>
+                <tr><th>Thumbnail</th><th>Nama</th><th>Tipe</th><th>Total Main</th><th>Status</th><th class="text-end">Kelola</th></tr>
             </thead>
             <tbody>
                 @forelse ($games as $game)
@@ -46,7 +46,7 @@
                                 <span class="badge bg-secondary">Nonaktif</span>
                             @endif
                         </td>
-                        <td data-label="Aksi" class="text-end">
+                        <td data-label="Kelola" class="text-end">
                             <a href="{{ route('admin.games.edit', $game) }}" class="btn btn-sm btn-outline-primary" aria-label="Edit {{ $game->name }}"><i class="fa-solid fa-pen"></i></a>
                             <form action="{{ route('admin.games.destroy', $game) }}" method="POST" class="d-inline form-delete-confirm">
                                 @csrf @method('DELETE')

@@ -1,5 +1,9 @@
 @csrf
-@if (isset($article)) @method('PUT') @endif
+@if (isset($article))
+    @method('PUT')
+    {{-- Dipakai HandlesConcurrentEditing::assertVersionFresh() untuk deteksi konflik --}}
+    <input type="hidden" name="_lock_version" value="{{ $article->updated_at?->timestamp }}">
+@endif
 
 <div class="row g-3">
     <div class="col-md-8">

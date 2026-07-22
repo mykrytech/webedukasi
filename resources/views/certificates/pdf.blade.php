@@ -38,9 +38,18 @@
             text-align: center;
         }
 
+        /* Semua teks & elemen isi sertifikat ditaruh di lapisan paling
+           depan (z-index tinggi) supaya tidak pernah tertutup watermark
+           atau ornamen dekoratif yang posisinya absolute. */
+        .cert-body {
+            position: relative;
+            z-index: 2;
+        }
+
         /* ============ WATERMARK (daun transparan, dibuat pucat tanpa opacity) ============ */
         .watermark-leaf {
             position: absolute;
+            z-index: 0;
             top: 130px;
             left: 361px;
             width: 340px;
@@ -50,6 +59,7 @@
         }
         .watermark-leaf-2 {
             position: absolute;
+            z-index: 0;
             top: 210px;
             left: 421px;
             width: 220px;
@@ -61,6 +71,7 @@
         /* ============ ORNAMEN SUDUT ============ */
         .corner {
             position: absolute;
+            z-index: 1;
             width: 34px;
             height: 34px;
         }
@@ -281,6 +292,7 @@
                     <div class="corner corner-bl"><div class="corner-dot"></div></div>
                     <div class="corner corner-br"><div class="corner-dot"></div></div>
 
+                    <div class="cert-body">
                     <!-- Header -->
                     <div class="emblem-wrap">
                         <div class="emblem-inner">
@@ -322,9 +334,10 @@
                         </div>
                         <div class="footer-col footer-right">
                             <div class="signature-rule"></div>
-                            <div class="footer-value">Tim KKN</div>
+                            <div class="footer-value">Tim KKN Cikampek Kota</div>
                             <div class="footer-label">Program Edukasi Pengelolaan Sampah</div>
                         </div>
+                    </div>
                     </div>
 
                 </div>

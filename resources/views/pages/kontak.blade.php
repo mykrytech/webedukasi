@@ -67,24 +67,12 @@
                 <div class="card-eco p-4 mb-4">
                     <h5 class="fw-700 mb-3"><i class="fa-solid fa-location-dot text-danger"></i> Informasi Kontak</h5>
                     <ul class="list-unstyled contact-info-list">
-                        <li><i class="fa-solid fa-envelope"></i> {{ $settings['email'] ?? '[email protected]' }}</li>
+                        <li><i class="fa-solid fa-envelope"></i> {{ $settings['email'] ?? 'info@sieco.id' }}</li>
                         <li><i class="fa-solid fa-phone"></i> {{ $settings['phone'] ?? '0812-3456-7890' }}</li>
                         <li><i class="fa-solid fa-location-dot"></i> {{ $settings['address'] ?? 'Kantor Desa, Indonesia' }}</li>
                     </ul>
                 </div>
 
-                <div class="card-eco p-2 mb-4">
-                    <iframe
-                        src="https://www.google.com/maps?q={{ urlencode($settings['address'] ?? 'Indonesia') }}&output=embed"
-                        width="100%" height="250" style="border:0; border-radius:16px;" allowfullscreen loading="lazy">
-                    </iframe>
-                </div>
-
-                <div class="card-eco p-4 text-center">
-                    <h6 class="fw-700 mb-3"><i class="fa-solid fa-qrcode text-success"></i> Scan untuk Kunjungi Website</h6>
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data={{ urlencode(route('home')) }}"
-                         alt="QR Code Website" class="img-fluid" width="180" height="180">
-                </div>
             </div>
         </div>
     </div>

@@ -23,7 +23,7 @@
 
         <div id="pzStartCard" class="quiz-start-card">
             <div class="quiz-start-mascot">
-                <img src="{{ asset('assets/images/mascot-eco.png') }}" alt="Si Eco" onerror="this.style.display='none'">
+                <img src="{{ asset('assets/images/mascot-eco.webp') }}" alt="Si Eco" onerror="this.style.display='none'">
             </div>
             <h3>Susun Puzzlenya!</h3>
             <p>Seret potongan gambar ke posisi yang tepat untuk menyusun gambar utuh.</p>

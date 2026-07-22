@@ -19,7 +19,7 @@ class BannerRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'subtitle' => ['nullable', 'string', 'max:255'],
-            'image' => [$isUpdate ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => [$isUpdate ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'link' => ['nullable', 'string', 'max:255'],
             'button_text' => ['nullable', 'string', 'max:100'],
             'position' => ['required', Rule::in(['hero', 'promo', 'sidebar'])],

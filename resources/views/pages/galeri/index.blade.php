@@ -51,7 +51,7 @@
                                     <h5 class="modal-title fw-700">{{ $item->title }}</h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                 </div>
-                                <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}" class="img-fluid">
+                                <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}" class="img-fluid" loading="lazy">
                                 <div class="modal-body">
                                     @if ($item->description)
                                         <p>{{ $item->description }}</p>

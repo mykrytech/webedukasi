@@ -24,6 +24,7 @@ class GameController extends Controller
             'drag_drop' => 'pages.game.drag-drop',
             'puzzle' => 'pages.game.puzzle',
             'tebak_tempat_sampah' => 'pages.game.tebak-tempat-sampah',
+            default => abort(404, 'Tipe game tidak dikenali.'),
         };
 
         $topScores = $game->topScores(10);

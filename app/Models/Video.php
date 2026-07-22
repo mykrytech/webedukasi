@@ -94,4 +94,22 @@ class Video extends Model
     {
         return 'slug';
     }
+
+    /**
+     * Label kategori untuk video. Sengaja dipisah dari Article::categoryLabels()
+     * meski isinya sama persis saat ini, supaya kategori video tidak ikut
+     * berubah/rusak diam-diam kalau kategori artikel diubah di kemudian hari.
+     */
+    public static function categoryLabels(): array
+    {
+        return [
+            'organik' => 'Sampah Organik',
+            'anorganik' => 'Sampah Anorganik',
+            'b3' => 'Sampah B3',
+            'residu' => 'Sampah Residu',
+            '3r' => 'Konsep 3R',
+            'cara_memilah' => 'Cara Memilah Sampah',
+            'umum' => 'Umum',
+        ];
+    }
 }

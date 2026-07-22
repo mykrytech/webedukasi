@@ -8,7 +8,6 @@
             <div class="col-lg-4">
                 <div class="footer-brand">
                     @php $siteLogoFooter = \App\Models\Setting::get('site_logo'); @endphp
-                    <img src="{{ $siteLogoFooter ? asset('storage/' . $siteLogoFooter) : asset('assets/images/mascot-eco.png') }}" alt="{{ \App\Models\Setting::get('site_name', 'Si Eco') }}" loading="lazy" onerror="this.style.display='none'">
                     <span>{{ \App\Models\Setting::get('site_name', 'Petualangan Si Eco') }}</span>
                 </div>
                 <p class="footer-desc">
@@ -17,7 +16,7 @@
                 </p>
                 <div class="footer-social">
                     <a href="https://www.instagram.com/kkn_dcikampekkota?igsh=enY4MWdub2pieWx2" aria-label="Instagram kami"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@kkn.cikampek.kota?_r=1&_t=ZS-984u58unzij" aria-label="Facebook kami"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.tiktok.com/@kkn.cikampek.kota?_r=1&_t=ZS-984u58unzij" aria-label="Tiktok kami"><i class="fa-brands fa-tiktok"></i></a>
                 </div>
             </div>
 
@@ -44,7 +43,7 @@
                 <h6 class="footer-title">Hubungi Kami</h6>
                 <ul class="footer-contact">
                     <li><i class="fa-solid fa-location-dot"></i> {{ \App\Models\Setting::get('address', 'Desa Contoh, Kecamatan Contoh, Indonesia') }}</li>
-                    <li><i class="fa-solid fa-envelope"></i> {{ \App\Models\Setting::get('email', '[email protected]') }}</li>
+                    <li><i class="fa-solid fa-envelope"></i> {{ \App\Models\Setting::get('email', 'info@sieco.id') }}</li>
                     <li><i class="fa-solid fa-phone"></i> {{ \App\Models\Setting::get('phone', '0812-3456-7890') }}</li>
                 </ul>
             </div>

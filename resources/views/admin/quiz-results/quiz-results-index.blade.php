@@ -66,7 +66,7 @@
 
     <div class="table-responsive table-responsive-eco">
         <table class="table table-admin align-middle">
-            <thead><tr><th>Peserta</th><th>Kategori</th><th>Skor</th><th>Badge</th><th>Tanggal</th><th class="text-end">Aksi</th></tr></thead>
+            <thead><tr><th>Peserta</th><th>Kategori</th><th>Skor</th><th>Badge</th><th>Tanggal</th><th class="text-end">Kelola</th></tr></thead>
             <tbody>
                 @forelse ($quizResults as $result)
                     <tr>
@@ -75,7 +75,7 @@
                         <td data-label="Skor"><strong>{{ $result->score }}</strong> / 100</td>
                         <td data-label="Badge"><span class="badge bg-primary">{{ $result->badge }}</span></td>
                         <td data-label="Tanggal">{{ $result->created_at->translatedFormat('d M Y, H:i') }}</td>
-                        <td data-label="Aksi" class="text-end">
+                        <td data-label="Kelola" class="text-end">
                             <a href="{{ route('admin.quiz-results.show', $result) }}" class="btn btn-sm btn-outline-primary" aria-label="Lihat detail hasil"><i class="fa-solid fa-eye"></i></a>
                             <form action="{{ route('admin.quiz-results.destroy', $result) }}" method="POST" class="d-inline form-delete-confirm">
                                 @csrf @method('DELETE')

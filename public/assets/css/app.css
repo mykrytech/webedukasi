@@ -10,24 +10,33 @@
     --eco-green: #22C55E;
     --eco-green-dark: #16A34A;
     --eco-green-light: #DCFCE7;
+    --eco-lime: #84CC16;
+    --eco-lime-light: #ECFCCB;
     --eco-blue: #38BDF8;
     --eco-blue-dark: #0284C7;
     --eco-blue-light: #E0F2FE;
     --eco-yellow: #FACC15;
     --eco-yellow-dark: #CA8A04;
     --eco-yellow-light: #FEF9C3;
+    --eco-brown: #A16207;
+    --eco-brown-light: #FEF3C7;
     --eco-red: #EF4444;
     --eco-red-light: #FEE2E2;
     --eco-gray: #64748B;
     --eco-white: #FFFFFF;
-    --eco-bg: #F7FBF8;
-    --eco-dark: #0F172A;
+    --eco-bg: #F8FAFC;
+    --eco-dark: #1E293B;
     --eco-text: #334155;
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
     --eco-radius-sm: 12px;
     --eco-radius: 16px;
     --eco-radius-lg: 24px;
     --eco-gradient-primary: linear-gradient(135deg, #22C55E 0%, #38BDF8 100%);
     --eco-gradient-warm: linear-gradient(135deg, #FACC15 0%, #FB923C 100%);
+    --eco-gradient-fresh: linear-gradient(135deg, #22C55E 0%, #84CC16 100%);
+    --eco-glass-bg: rgba(255, 255, 255, 0.65);
+    --eco-glass-border: rgba(255, 255, 255, 0.5);
     --eco-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
     --eco-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     --eco-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
@@ -43,20 +52,47 @@
 html { scroll-behavior: smooth; }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-body);
     color: var(--eco-text);
     background-color: var(--eco-bg);
     overflow-x: hidden;
     line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-heading);
     font-weight: 700;
     color: var(--eco-dark);
+    letter-spacing: -0.01em;
 }
 
 a { text-decoration: none; transition: var(--eco-transition); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Soft UI / glassmorphism ringan (dipakai selektif, bukan global) */
+.glass-panel {
+    background: var(--eco-glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--eco-glass-border);
+}
+
+/* rounded-2xl style card base + micro-interaction hover, dipakai lewat utility class */
+.card-hover-lift { transition: var(--eco-transition); }
+.card-hover-lift:hover { transform: translateY(-4px); box-shadow: var(--eco-shadow-lg); }
+
+/* Ripple ringan untuk tombol */
+.btn { position: relative; overflow: hidden; }
+.btn .ripple {
+    position: absolute; border-radius: 50%; transform: scale(0);
+    background: rgba(255, 255, 255, 0.5); animation: rippleEffect 0.6s ease-out; pointer-events: none;
+}
+@keyframes rippleEffect { to { transform: scale(3.5); opacity: 0; } }
 
 img { max-width: 100%; }
 
@@ -163,6 +199,7 @@ img { max-width: 100%; }
     box-shadow: none;
     border-bottom: 1px solid transparent;
     transition: var(--eco-transition);
+    z-index: 1050;
 }
 .navbar-eco.scrolled {
     background: rgba(255, 255, 255, 0.92);
@@ -173,9 +210,17 @@ img { max-width: 100%; }
 .navbar-eco .navbar-brand {
     display: flex; align-items: center; gap: 10px;
     font-weight: 700; font-size: 1.15rem; color: var(--eco-dark);
+    max-width: calc(100% - 60px); overflow: hidden;
 }
-.navbar-eco .navbar-brand img { width: 44px; height: 44px; object-fit: contain; }
+.navbar-eco .navbar-brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.navbar-eco .navbar-brand img { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
 .navbar-eco .navbar-brand strong { color: var(--eco-green); }
+.navbar-eco .container { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; }
+.navbar-eco .navbar-toggler { flex-shrink: 0; font-size: 1.1rem; padding: 0.25rem 0.5rem; }
+@media (max-width: 359.98px) {
+    .navbar-eco .navbar-brand { font-size: 1rem; }
+    .navbar-eco .navbar-brand img { width: 36px; height: 36px; }
+}
 
 .navbar-eco .nav-link {
     font-weight: 600; color: var(--eco-text); padding: 0.5rem 1rem !important;
@@ -194,6 +239,69 @@ img { max-width: 100%; }
 .navbar-eco .dropdown-item:hover { background: var(--eco-green-light); color: var(--eco-green-dark); }
 
 .navbar-toggler { border: none; box-shadow: none !important; }
+
+@media (max-width: 991.98px) {
+    .navbar-eco .navbar-collapse {
+        position: fixed; top: 0; left: 0; height: 100vh; height: 100dvh; width: min(300px, 82vw);
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        box-shadow: 12px 0 40px rgba(15, 23, 42, 0.12);
+        padding: 6rem 1.5rem 2rem; margin-top: 0 !important;
+        transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex !important; flex-direction: column; visibility: hidden; z-index: 1045;
+        overflow-y: auto; -webkit-overflow-scrolling: touch;
+    }
+	/* Sembunyikan scrollbar sidebar mobile, tapi scroll tetap berfungsi */
+    .navbar-eco .navbar-collapse {
+        scrollbar-width: none; /* Firefox */
+    }
+    .navbar-eco .navbar-collapse::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Edge */
+    }
+    .navbar-eco .navbar-collapse.show { transform: translateX(0); visibility: visible; }
+    .navbar-eco .navbar-collapse.collapsing { transform: translateX(-100%); visibility: visible; height: 100vh !important; }
+    .navbar-eco .navbar-nav {
+        flex-direction: column; align-items: stretch !important; gap: 4px;
+        margin-left: 0 !important; width: 100%;
+    }
+    .navbar-eco .nav-item { width: 100%; }
+    .navbar-eco .nav-link {
+        padding: 0.75rem 1rem !important;
+        border-radius: 12px;
+        width: 100%;
+        justify-content: flex-start;
+    }
+    .navbar-eco .nav-link.active { box-shadow: none; }
+    .navbar-eco .dropdown-toggle::after { margin-left: auto; }
+    .navbar-eco .dropdown-menu {
+        position: static !important; inset: auto !important; transform: none !important;
+        box-shadow: none; background: var(--eco-bg); border-radius: 12px;
+        margin: 2px 0 6px; padding: 0.4rem;
+        border-left: 3px solid var(--eco-green-light);
+    }
+    .navbar-eco .dropdown-item {
+        padding: 0.55rem 0.9rem; font-size: 0.9rem; border-radius: 8px;
+    }
+
+    /* Backdrop gelap di belakang sidebar menu mobile + kunci scroll body */
+    .nav-backdrop {
+        position: fixed; inset: 0; background: rgba(15, 23, 42, 0.25);
+        opacity: 0; visibility: hidden; transition: opacity 0.3s ease;
+        z-index: 1040;
+    }
+    .nav-backdrop.show { opacity: 1; visibility: visible; }
+    body.nav-open { overflow: hidden; }
+
+    /* Tombol tutup di dalam sidebar menu */
+    .navbar-eco .nav-close-btn {
+        position: absolute; top: 1.2rem; right: 1.2rem; width: 40px; height: 40px;
+        border-radius: 50%; border: none; background: var(--eco-bg); color: var(--eco-dark);
+        display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+}
+@media (min-width: 992px) {
+    .navbar-eco .nav-close-btn, .nav-backdrop { display: none !important; }
+}
 
 /* ---------------------------------------------------------
    4b. BANNER SLIDER (dikelola dari Admin > Banner)
@@ -235,9 +343,13 @@ img { max-width: 100%; }
 .hero-section .container { position: relative; z-index: 1; }
 .hero-badge {
     display: inline-flex; align-items: center; gap: 8px;
-    background: #fff; color: var(--eco-green-dark); font-weight: 600; font-size: 0.85rem;
+    background: var(--eco-glass-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--eco-glass-border);
+    color: var(--eco-green-dark); font-weight: 600; font-size: 0.85rem;
     padding: 0.5rem 1.1rem; border-radius: 50px; box-shadow: var(--eco-shadow-sm); margin-bottom: 1.2rem;
 }
+.text-eco-brown { color: var(--eco-brown) !important; }
+.bg-eco-brown-light { background: var(--eco-brown-light) !important; }
 .hero-title {
     font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.8rem;
 }
@@ -263,11 +375,25 @@ img { max-width: 100%; }
    6. PAGE HEADER (halaman dalam)
    --------------------------------------------------------- */
 .page-header, .page-hero {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(135deg, var(--eco-green) 0%, var(--eco-blue) 100%);
-    padding: 100px 0 60px;
+    padding: 100px 0 80px;
     text-align: center;
     color: #fff;
     margin-top: -1px;
+}
+.page-header::after, .page-hero::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 56px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23F8FAFC' d='M0,40 C240,90 480,0 720,20 C960,40 1200,100 1440,50 L1440,100 L0,100 Z'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    pointer-events: none;
 }
 .page-header h1, .page-hero h1 { color: #fff; font-size: 2.4rem; margin-bottom: 0.5rem; }
 .page-header p, .page-hero p { color: rgba(255,255,255,0.9); font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
@@ -444,6 +570,10 @@ img { max-width: 100%; }
 .breadcrumb-eco a { color: var(--eco-green); font-weight: 500; }
 .breadcrumb-eco .active { color: var(--eco-gray); }
 
+.article-content .card-badge {
+    position: static;
+    display: inline-block;
+}
 .article-content h1 { font-size: 1.9rem; margin: 0.8rem 0 1rem; }
 .article-meta { display: flex; gap: 1.2rem; color: var(--eco-gray); font-size: 0.9rem; margin-bottom: 1.5rem; }
 .article-image { width: 100%; border-radius: var(--eco-radius); margin-bottom: 1.5rem; max-height: 420px; object-fit: cover; }
@@ -540,15 +670,22 @@ img { max-width: 100%; }
     padding: 2.5rem; box-shadow: var(--eco-shadow);
 }
 .quiz-start-card { text-align: center; }
+.quiz-time-limit-info { color: var(--eco-gray); font-size: 0.9rem; font-weight: 600; margin-top: -0.5rem; margin-bottom: 1rem; }
 .quiz-start-mascot { max-width: 160px; margin: 0 auto 1rem; }
 .quiz-start-mascot img { filter: drop-shadow(0 10px 15px rgba(15,23,42,0.1)); }
 
 .quiz-top-bar { margin-bottom: 1.5rem; }
 .quiz-progress-info {
-    display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem;
-    color: var(--eco-gray); margin-bottom: 0.5rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.8rem;
+    font-weight: 600; font-size: 0.9rem; color: var(--eco-gray); margin-bottom: 0.5rem;
 }
-#quizTimer { color: var(--eco-red); }
+#quizTimer { color: var(--eco-gray); font-weight: 700; font-size: 0.9rem; }
+#quizTimer.quiz-timer-danger { color: var(--eco-red); animation: quiz-timer-pulse 1s ease-in-out infinite; }
+@keyframes quiz-timer-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.quiz-time-expired-notice {
+    background: var(--eco-red-light); color: #991b1b; border-radius: var(--eco-radius-sm);
+    padding: 0.7rem 1rem; font-size: 0.9rem; font-weight: 600; margin: 0.5rem 0 1rem;
+}
 .quiz-progress-bar, .progress { height: 10px; border-radius: 50px; background: #e2e8f0; overflow: hidden; }
 .quiz-progress-bar .progress-bar, .progress-bar {
     background: linear-gradient(90deg, var(--eco-green), var(--eco-blue)); transition: width 0.35s ease;
@@ -569,7 +706,7 @@ img { max-width: 100%; }
 .quiz-nav-buttons { display: flex; justify-content: space-between; gap: 1rem; }
 .quiz-nav-buttons .btn { flex: 1; }
 
-.quiz-loading { text-align: center; padding: 3rem 0; }
+.quiz-loading { display: block !important; width: 100%; text-align: center; padding: 3rem 0; }
 .spinner-eco {
     width: 60px; height: 60px; border: 6px solid var(--eco-green-light); border-top-color: var(--eco-green);
     border-radius: 50%; margin: 0 auto 1rem; animation: spin 0.8s linear infinite;
@@ -821,11 +958,19 @@ img { max-width: 100%; }
 /* ---------------------------------------------------------
    27. LOGIN PAGE (admin)
    --------------------------------------------------------- */
-.login-page { background: linear-gradient(135deg, var(--eco-green) 0%, var(--eco-blue) 100%); min-height: 100vh; font-family: 'Poppins', sans-serif; }
+.login-page {
+    background:
+        linear-gradient(135deg, rgba(22,163,74,0.90) 0%, rgba(2,132,199,0.85) 100%),
+        url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    background-color: var(--eco-green-dark);
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
 .login-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
 .login-card {
-    background: #fff; border-radius: var(--eco-radius-lg); padding: 2.8rem; max-width: 420px; width: 100%;
+    background: rgba(255,255,255,0.97); border-radius: var(--eco-radius-lg); padding: 2.8rem; max-width: 420px; width: 100%;
     box-shadow: var(--eco-shadow-lg);
+    backdrop-filter: blur(6px);
 }
 .login-brand { text-align: center; margin-bottom: 1.8rem; }
 .login-brand img { width: 70px; height: 70px; margin-bottom: 0.8rem; }
@@ -1051,4 +1196,206 @@ img[loading="lazy"] { animation: lazyFadeIn 0.4s ease; }
 .table tbody td { vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
 .table-card {
     background: #fff; border-radius: var(--eco-radius); padding: 1.2rem; box-shadow: var(--eco-shadow-sm);
+}
+
+/* ---------------------------------------------------------
+   38. FITUR UTAMA (landing page)
+   --------------------------------------------------------- */
+.features-section { padding: 70px 0; background: #fff; }
+.feature-card {
+    background: var(--eco-bg); border-radius: var(--eco-radius); padding: 2rem 1.5rem; height: 100%;
+    text-align: center; transition: var(--eco-transition); border: 1px solid transparent;
+}
+.feature-card:hover { transform: translateY(-6px); box-shadow: var(--eco-shadow); background: #fff; border-color: var(--eco-green-light); }
+.feature-icon {
+    width: 60px; height: 60px; border-radius: 16px; margin: 0 auto 1.1rem;
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff;
+    background: var(--icon-color, var(--eco-gradient-primary));
+}
+.feature-card h5 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+.feature-card p { color: var(--eco-gray); font-size: 0.88rem; margin-bottom: 0; }
+
+/* ---------------------------------------------------------
+   39. QUIZ / GAME TEASER (landing page)
+   --------------------------------------------------------- */
+.teaser-section { padding: 30px 0; }
+.teaser-box {
+    border-radius: var(--eco-radius-lg); padding: 2.8rem; color: #fff; position: relative; overflow: hidden;
+    box-shadow: var(--eco-shadow-lg); height: 100%;
+}
+.teaser-box.teaser-quiz { background: var(--eco-gradient-primary); }
+.teaser-box.teaser-game { background: linear-gradient(135deg, #FACC15 0%, #FB923C 100%); color: var(--eco-dark); }
+.teaser-box .teaser-icon { font-size: 2.6rem; margin-bottom: 1rem; opacity: 0.95; }
+.teaser-box h3 { color: inherit; font-size: 1.5rem; margin-bottom: 0.6rem; }
+.teaser-box p { margin-bottom: 1.5rem; opacity: 0.92; }
+.teaser-box.teaser-game .btn-eco-primary { background: var(--eco-dark); border-color: var(--eco-dark); box-shadow: 0 6px 0 #0F172A; }
+.teaser-box.teaser-game .btn-eco-primary:hover { background: #000; border-color: #000; }
+.teaser-box-decor { position: absolute; font-size: 8rem; opacity: 0.12; right: -10px; bottom: -20px; }
+
+/* ---------------------------------------------------------
+   40. FAQ (landing page)
+   --------------------------------------------------------- */
+.faq-section { padding: 70px 0; }
+.accordion-eco { max-width: 780px; margin: 0 auto; }
+.accordion-eco .accordion-item {
+    background: #fff; border: none; border-radius: var(--eco-radius-sm) !important; margin-bottom: 1rem;
+    box-shadow: var(--eco-shadow-sm); overflow: hidden;
+}
+.accordion-eco .accordion-button {
+    font-weight: 700; color: var(--eco-dark); padding: 1.2rem 1.4rem; font-family: var(--font-heading);
+    box-shadow: none !important;
+}
+.accordion-eco .accordion-button:not(.collapsed) { background: var(--eco-green-light); color: var(--eco-green-dark); }
+.accordion-eco .accordion-button::after { filter: hue-rotate(90deg); }
+.accordion-eco .accordion-body { padding: 0 1.4rem 1.3rem; color: var(--eco-gray); font-size: 0.95rem; }
+
+/* ---------------------------------------------------------
+   41. STAT SECTION — versi "band" gelap dipakai menjelang FAQ
+   --------------------------------------------------------- */
+.stats-band { background: var(--eco-dark); padding: 60px 0; }
+.stats-band .stat-box { background: rgba(255,255,255,0.06); backdrop-filter: blur(6px); }
+.stats-band .stat-value, .stats-band .stat-label { color: #fff; }
+.stats-band .stat-label { opacity: 0.75; }
+
+/* ---------------------------------------------------------
+   42. SKELETON LOADING — placeholder shimmer untuk gambar
+   lazy-load (img[loading="lazy"]) sampai gambar selesai dimuat.
+   Kelas .is-loaded ditambahkan otomatis lewat JS di app layout.
+   --------------------------------------------------------- */
+img[loading="lazy"] {
+    background: linear-gradient(100deg, #eef2f0 8%, #f8fafc 18%, #eef2f0 33%);
+    background-size: 200% 100%;
+    animation: img-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+img[loading="lazy"].is-loaded {
+    animation: none;
+    background: none;
+}
+@keyframes img-skeleton-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    img[loading="lazy"] { animation: none; }
+}
+
+/* Skeleton generik untuk konten yang di-render setelah request
+   awal (mis. dipakai lewat class .skeleton-block di Blade/Livewire). */
+.skeleton-block {
+    background: linear-gradient(100deg, #eef2f0 8%, #f8fafc 18%, #eef2f0 33%);
+    background-size: 200% 100%;
+    animation: img-skeleton-shimmer 1.4s ease-in-out infinite;
+    border-radius: 0.75rem;
+    min-height: 1rem;
+}
+
+/* =========================================================
+   43. PERBAIKAN RESPONSIVE MENYELURUH — SEMUA HALAMAN PUBLIC
+   (Hero, page header, sidebar konten, kartu, quiz, game, dsb)
+   ========================================================= */
+
+/* Cegah overflow horizontal akibat teks/URL panjang tanpa spasi */
+.article-body, .footer-desc, .hero-desc, .about-village-section p,
+.review-explanation, .quiz-question-area h4, .sidebar-article-item span {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* Sidebar konten (artikel/video terkait) tetap rapi saat pindah ke bawah di mobile */
+@media (max-width: 991.98px) {
+    .sidebar-box { margin-top: 0.5rem; }
+}
+
+@media (max-width: 991.98px) {
+    .hero-section { min-height: auto !important; padding: 110px 0 50px; }
+    .page-header, .page-hero { padding: 80px 0 60px; }
+    .features-section, .waste-types-section, .about-section, .about-village-section,
+    .kkn-program-section, .articles-section, .videos-section, .game-section, .quiz-section,
+    .belajar-section, .video-section, .article-detail-section, .video-detail-section,
+    .timeline-section, .threeR-section, .gallery-preview-section, .faq-section,
+    .teaser-section { padding: 50px 0; }
+    .stats-band { padding: 40px 0; }
+    .footer-eco { padding: 60px 0 20px; margin-top: 40px; }
+    .drop-zones { grid-template-columns: repeat(2, 1fr); }
+    .teaser-box { padding: 2rem; }
+    .cta-box { padding: 2.5rem; }
+    .quiz-nav-buttons { flex-wrap: wrap; }
+}
+
+@media (max-width: 767.98px) {
+    .stat-box { padding: 1.4rem 0.8rem; }
+    .stat-icon { width: 52px; height: 52px; font-size: 1.25rem; }
+    .stat-value { font-size: 1.6rem; }
+    .stat-label { font-size: 0.85rem; }
+
+    .feature-card { padding: 1.5rem 1rem; }
+    .feature-icon { width: 50px; height: 50px; font-size: 1.25rem; }
+
+    .waste-type-card { padding: 1.5rem 0.9rem; }
+    .waste-type-card i { font-size: 1.8rem; }
+
+    .program-card { padding: 1.5rem 1.1rem; }
+
+    .threeR-card { padding: 1.6rem 1.1rem; }
+    .threeR-icon { width: 56px; height: 56px; font-size: 1.4rem; }
+
+    .quiz-category-card { padding: 1.5rem 1.1rem; }
+    .quiz-category-icon { width: 56px; height: 56px; font-size: 1.3rem; }
+
+    .timeline-eco { padding-left: 30px; }
+    .timeline-eco::before { left: 14px; }
+    .timeline-number { left: -30px; width: 30px; height: 30px; font-size: 0.85rem; }
+    .timeline-content { padding: 1.1rem; }
+
+    .login-card { padding: 1.8rem 1.4rem; }
+
+    .info-box { flex-direction: column; text-align: center; gap: 0.4rem; }
+
+    .game-stat-bar { gap: 0.8rem 1.2rem; padding: 0.7rem 1rem; font-size: 0.9rem; }
+
+    .result-card { padding: 1.6rem; }
+    .result-score-circle { width: 120px; height: 120px; }
+    .result-score-circle .score-number { font-size: 2rem; }
+
+    .puzzle-target .puzzle-slot { min-width: 56px; min-height: 56px; }
+    .puzzle-piece { width: 56px; height: 56px; }
+    .puzzle-pieces { max-width: 260px; }
+
+    .tebak-item-image { width: 120px; height: 120px; font-size: 2.6rem; }
+
+    .navbar-eco .navbar-brand { font-size: 1.05rem; }
+
+    .banner-slide-caption { max-width: calc(100% - 2rem); }
+}
+
+@media (max-width: 575.98px) {
+    .page-header h1, .page-hero h1 { font-size: 1.55rem; }
+    .page-header, .page-hero { padding: 70px 0 50px; }
+    .hero-title { font-size: 1.65rem; }
+    .hero-subtitle { font-size: 1.05rem; }
+    .hero-desc { font-size: 0.95rem; }
+    .hero-mascot { max-width: 210px; }
+
+    .section-title h2 { font-size: 1.5rem; }
+
+    .cta-box { padding: 1.8rem 1.2rem; }
+    .cta-box h2 { font-size: 1.35rem; }
+
+    .teaser-box { padding: 1.6rem; }
+    .teaser-box h3 { font-size: 1.25rem; }
+
+    .drop-zones { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .drop-zone { padding: 1rem 0.4rem; min-height: 100px; }
+    .drag-items { padding: 1.2rem 0.8rem; }
+    .drag-item { width: 100px; height: 100px; }
+    .drag-item i { font-size: 2rem; }
+
+    .quiz-start-card, .quiz-play-card, .result-card { padding: 1.2rem; }
+    .quiz-start-mascot { max-width: 120px; }
+
+    .btn-lg { padding: 0.75rem 1.6rem; font-size: 0.95rem; }
+
+    .footer-brand span { font-size: 1rem; }
+
+    .breadcrumb-eco { font-size: 0.8rem; }
 }
